@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Gomathi's AI Assistant</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            min-height: 100svh;
+
+            font-family: Arial, sans-serif;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #111827,
+                    #1e293b,
+                    #0f172a
+                );
+
+            color: white;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .phone {
+            width: 100%;
+            max-width: 430px;
+            min-height: 100vh;
+            min-height: 100svh;
+
+            padding: 55px 25px 35px;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+
+            text-align: center;
+        }
+
+        .top {
+            width: 100%;
+
+            display: flex;
+            justify-content: space-between;
+
+            color: #94a3b8;
+
+            font-size: 13px;
+        }
+
+        .avatar-container {
+            margin-top: 75px;
+
+            width: 140px;
+            height: 140px;
+
+            position: relative;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .pulse {
+            position: absolute;
+
+            width: 140px;
+            height: 140px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(99, 102, 241, 0.15);
+
+            animation:
+                pulse 2s infinite;
+        }
+
+        .pulse.two {
+            animation-delay: 0.7s;
+        }
+
+        @keyframes pulse {
+
+            0% {
+                transform: scale(0.8);
+                opacity: 0.8;
+            }
+
+            100% {
+                transform: scale(1.6);
+                opacity: 0;
+            }
+
+        }
+
+        .avatar {
+            width: 100px;
+            height: 100px;
+
+            border-radius: 50%;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #8b5cf6,
+                    #6366f1
+                );
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            font-size: 42px;
+
+            z-index: 2;
+
+            box-shadow:
+                0 15px 40px
+                rgba(0,0,0,0.4);
+        }
+
+        .calling {
+            margin-top: 45px;
+
+            color: #94a3b8;
+
+            font-size: 14px;
+
+            letter-spacing: 1px;
+        }
+
+        h1 {
+            margin: 10px 0 5px;
+
+            font-size: 29px;
+
+            font-weight: 600;
+        }
+
+        .subtitle {
+            margin-top: 8px;
+
+            color: #94a3b8;
+
+            font-size: 15px;
+        }
+
+        .buttons {
+            margin-top: auto;
+
+            width: 100%;
+
+            display: flex;
+            justify-content: center;
+
+            gap: 65px;
+        }
+
+        .button-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .call-button {
+            width: 72px;
+            height: 72px;
+
+            border: none;
+
+            border-radius: 50%;
+
+            color: white;
+
+            font-size: 27px;
+
+            cursor: pointer;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            box-shadow:
+                0 10px 30px
+                rgba(0,0,0,0.35);
+        }
+
+        .call-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .answer {
+            background: #22c55e;
+        }
+
+        .decline {
+            background: #ef4444;
+        }
+
+        .button-label {
+            margin-top: 10px;
+
+            font-size: 12px;
+
+            color: #94a3b8;
+        }
+
+        .status {
+            margin-top: 20px;
+
+            color: #64748b;
+
+            font-size: 12px;
+
+            min-height: 18px;
+        }
+
+        @media (min-width: 600px) {
+
+            .phone {
+                min-height: 720px;
+                height: 90vh;
+                max-height: 850px;
+
+                border-radius: 35px;
+
+                box-shadow:
+                    0 25px 80px
+                    rgba(0,0,0,0.5);
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="phone">
+
+
+    <div class="top">
+
+        <span>9:41</span>
+
+        <span>● ● ●</span>
+
+    </div>
+
+
+    <div class="avatar-container">
+
+        <div class="pulse"></div>
+
+        <div class="pulse two"></div>
+
+        <div class="avatar">
+            🤖
+        </div>
+
+    </div>
+
+
+    <div
+        class="calling"
+        id="callingText">
+
+        INCOMING AI CALL
+
+    </div>
+
+
+    <h1>
+        Gomathi's AI Assistant
+    </h1>
+
+
+    <div
+        class="subtitle"
+        id="subtitleText">
+
+        is calling...
+
+    </div>
+
+
+    <div
+        class="buttons"
+        id="buttons">
+
+
+        <div class="button-wrapper">
+
+            <button
+                class="call-button decline"
+                id="declineButton">
+
+                ✕
+
+            </button>
+
+            <div class="button-label">
+                Decline
+            </div>
+
+        </div>
+
+
+        <div class="button-wrapper">
+
+            <button
+                class="call-button answer"
+                id="answerButton">
+
+                ☎
+
+            </button>
+
+            <div class="button-label">
+                Answer
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+    <div
+        class="status"
+        id="statusText">
+
+    </div>
+
+
+</div>
+
+
+<script>
+
+
+    let peerConnection = null;
+
+    let dataChannel = null;
+
+    let microphoneStream = null;
+
+    let audioElement = null;
+
+
+    const answerButton =
+        document.getElementById("answerButton");
+
+    const declineButton =
+        document.getElementById("declineButton");
+
+    const callingText =
+        document.getElementById("callingText");
+
+    const subtitleText =
+        document.getElementById("subtitleText");
+
+    const buttons =
+        document.getElementById("buttons");
+
+    const statusText =
+        document.getElementById("statusText");
+
+
+    // ==========================================
+    // ANSWER
+    // ==========================================
+
+    answerButton.onclick = async function () {
+
+        try {
+
+            answerButton.disabled = true;
+
+            declineButton.disabled = true;
+
+
+            callingText.innerText =
+                "CONNECTING...";
+
+            subtitleText.innerText =
+                "Please allow microphone access";
+
+            statusText.innerText =
+                "Starting voice connection...";
+
+
+            // ==================================
+            // WEBRTC
+            // ==================================
+
+            peerConnection =
+                new RTCPeerConnection();
+
+
+            // ==================================
+            // RECEIVE AI AUDIO
+            // ==================================
+
+            audioElement =
+                document.createElement("audio");
+
+            audioElement.autoplay = true;
+
+            audioElement.playsInline = true;
+
+
+            peerConnection.ontrack =
+                function (event) {
+
+                    console.log(
+                        "AI AUDIO TRACK RECEIVED"
+                    );
+
+                    audioElement.srcObject =
+                        event.streams[0];
+
+                    audioElement.play()
+                        .catch(
+                            error =>
+                                console.error(
+                                    "Audio playback error:",
+                                    error
+                                )
+                        );
+
+                };
+
+
+            document.body.appendChild(
+                audioElement
+            );
+
+
+            // ==================================
+            // MICROPHONE
+            // ==================================
+
+            microphoneStream =
+                await navigator.mediaDevices
+                    .getUserMedia({
+
+                        audio: {
+
+                            echoCancellation: true,
+
+                            noiseSuppression: true,
+
+                            autoGainControl: true
+
+                        }
+
+                    });
+
+
+            peerConnection.addTrack(
+
+                microphoneStream
+                    .getTracks()[0],
+
+                microphoneStream
+
+            );
+
+
+            // ==================================
+            // DATA CHANNEL
+            // ==================================
+
+            dataChannel =
+                peerConnection
+                    .createDataChannel(
+                        "oai-events"
+                    );
+
+
+            dataChannel.onopen =
+                function () {
+
+                    console.log(
+                        "DATA CHANNEL OPEN"
+                    );
+
+
+                    statusText.innerText =
+                        "AI connected...";
+
+
+                    // =================================
+                    // CONFIGURE SESSION
+                    // =================================
+
+                    dataChannel.send(
+
+                        JSON.stringify({
+
+                            type:
+                                "session.update",
+
+                            session: {
+
+                                type:
+                                    "realtime",
+
+                                instructions: `
+
+You are Gomathi's AI Assistant.
+
+Rahul has just answered the call.
+
+Start speaking immediately.
+Do not wait for Rahul to say hello.
+
+First, warmly wish Rahul
+Happy Birthday.
+
+Give him a short,
+original birthday poem.
+
+Keep it warm and natural.
+The poem should be around
+15 to 20 seconds.
+
+After the poem say:
+
+"I hope this year brings you
+happiness, good health and
+wonderful moments.
+
+How are you doing today?"
+
+Then continue having a natural,
+friendly conversation.
+
+Keep responses reasonably short.
+
+`
+
+                            }
+
+                        })
+
+                    );
+
+
+                    console.log(
+                        "SESSION UPDATE SENT"
+                    );
+
+                };
+
+
+            // ==================================
+            // RECEIVE OPENAI EVENTS
+            // ==================================
+
+            dataChannel.onmessage =
+                function (event) {
+
+                    const message =
+                        JSON.parse(
+                            event.data
+                        );
+
+
+                    console.log(
+                        "OPENAI EVENT:",
+                        message
+                    );
+
+
+                    // =============================
+                    // SESSION READY
+                    // =============================
+
+                    if (
+                        message.type ===
+                        "session.updated"
+                    ) {
+
+                        console.log(
+                            "SESSION UPDATED"
+                        );
+
+
+                        callingText.innerText =
+                            "CALL CONNECTED";
+
+
+                        subtitleText.innerText =
+                            "AI is about to speak";
+
+
+                        statusText.innerText =
+                            "Birthday message starting...";
+
+
+                        // =============================
+                        // IMPORTANT
+                        // ASK AI TO SPEAK
+                        // =============================
+
+                        dataChannel.send(
+
+                            JSON.stringify({
+
+                                type:
+                                    "response.create",
+
+                                response: {
+
+                                    output_modalities: [
+                                        "audio"
+                                    ]
+
+                                }
+
+                            })
+
+                        );
+
+
+                        console.log(
+                            "RESPONSE.CREATE SENT"
+                        );
+
+                    }
+
+
+                    // =============================
+                    // RESPONSE STARTED
+                    // =============================
+
+                    if (
+                        message.type ===
+                        "response.created"
+                    ) {
+
+                        callingText.innerText =
+                            "AI CALL CONNECTED";
+
+
+                        subtitleText.innerText =
+                            "Gomathi's AI Assistant is speaking";
+
+
+                        statusText.innerText =
+                            "Please listen...";
+
+                    }
+
+
+                    // =============================
+                    // RESPONSE FINISHED
+                    // =============================
+
+                    if (
+                        message.type ===
+                        "response.done"
+                    ) {
+
+                        console.log(
+                            "AI RESPONSE FINISHED"
+                        );
+
+
+                        callingText.innerText =
+                            "CALL CONNECTED";
+
+
+                        subtitleText.innerText =
+                            "You can speak now";
+
+
+                        statusText.innerText =
+                            "Your turn";
+
+                    }
+
+
+                    // =============================
+                    // ERRORS
+                    // =============================
+
+                    if (
+                        message.type ===
+                        "error"
+                    ) {
+
+                        console.error(
+                            "OPENAI ERROR:",
+                            message
+                        );
+
+
+                        callingText.innerText =
+                            "AI ERROR";
+
+
+                        subtitleText.innerText =
+                            "Open browser console";
+
+
+                        statusText.innerText =
+                            message.error?.message ||
+                            "Realtime API error";
+
+                    }
+
+                };
+
+
+            // ==================================
+            // CREATE OFFER
+            // ==================================
+
+            statusText.innerText =
+                "Connecting to OpenAI...";
+
+
+            const offer =
+                await peerConnection
+                    .createOffer();
+
+
+            await peerConnection
+                .setLocalDescription(
+                    offer
+                );
+
+
+            // ==================================
+            // SEND OFFER TO FASTAPI
+            // ==================================
+
+            const response =
+                await fetch(
+
+                    "/session",
+
+                    {
+
+                        method: "POST",
+
+                        headers: {
+
+                            "Content-Type":
+                                "application/sdp"
+
+                        },
+
+                        body:
+                            offer.sdp
+
+                    }
+
+                );
+
+
+            if (!response.ok) {
+
+                const errorText =
+                    await response.text();
+
+                throw new Error(
+                    errorText
+                );
+
+            }
+
+
+            // ==================================
+            // RECEIVE ANSWER
+            // ==================================
+
+            const answerSdp =
+                await response.text();
+
+
+            await peerConnection
+                .setRemoteDescription({
+
+                    type: "answer",
+
+                    sdp: answerSdp
+
+                });
+
+
+            console.log(
+                "REMOTE DESCRIPTION SET"
+            );
+
+
+            callingText.innerText =
+                "CALL CONNECTED";
+
+
+            subtitleText.innerText =
+                "Connecting voice...";
+
+
+            statusText.innerText =
+                "AI is getting ready";
+
+
+            buttons.style.display =
+                "none";
+
+
+        }
+
+
+        catch (error) {
+
+            console.error(
+                "VOICE CONNECTION ERROR:",
+                error
+            );
+
+
+            callingText.innerText =
+                "CONNECTION FAILED";
+
+
+            subtitleText.innerText =
+                "Something went wrong";
+
+
+            statusText.innerText =
+                error.message;
+
+
+            answerButton.disabled =
+                false;
+
+
+            declineButton.disabled =
+                false;
+
+        }
+
+    };
+
+
+    // ==========================================
+    // DECLINE
+    // ==========================================
+
+    declineButton.onclick =
+        function () {
+
+            callingText.innerText =
+                "CALL DECLINED";
+
+
+            subtitleText.innerText =
+                "The AI assistant has left the call.";
+
+
+            statusText.innerText =
+                "";
+
+
+            buttons.style.display =
+                "none";
+
+        };
+
+
+</script>
+
+
+</body>
+
+</html>
